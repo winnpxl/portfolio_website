@@ -294,8 +294,7 @@ body:has(.theme-space) {
 
 /*
  * Page transitions. PageShell wraps every page in a ViewTransition with
- * these classes: the old page leaves quickly, the new one waits a beat and
- * eases up. The nav is named separately and simply swaps, so it reads as
+ * these classes: the old page leaves quickly as the new one eases up. The nav is named separately and simply swaps, so it reads as
  * the fixed point while the page underneath changes.
  */
 :root {
@@ -307,24 +306,22 @@ body:has(.theme-space) {
 }
 
 ::view-transition-old(.page-out) {
-  animation: 200ms ease-in both page-leave;
+  animation: 160ms var(--ease-out-soft) both page-leave;
 }
 ::view-transition-new(.page-in) {
-  animation: 560ms var(--ease-out-soft) 120ms both page-enter;
+  animation: 280ms var(--ease-out-soft) both page-enter;
 }
 
 @keyframes page-leave {
   to {
     opacity: 0;
-    transform: translateY(-12px);
-    filter: blur(4px);
+    transform: translateY(-6px);
   }
 }
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(28px);
-    filter: blur(6px);
+    transform: translateY(12px);
   }
 }
 
@@ -405,16 +402,8 @@ body:has(.theme-space) {
 
 /* A project thumbnail grows into its case study's opening image, and back. */
 ::view-transition-group(.work-morph) {
-  animation-duration: 620ms;
+  animation-duration: 400ms;
   animation-timing-function: var(--ease-out-soft);
-}
-::view-transition-image-pair(.work-morph) {
-  animation-name: morph-blur;
-}
-@keyframes morph-blur {
-  40% {
-    filter: blur(4px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -444,21 +433,21 @@ body:has(.theme-space) {
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal="split"]:not([data-revealed]) .split-piece {
-    transform: translateY(125%) rotate(4deg);
+    transform: translateY(100%);
   }
   [data-reveal="split"][data-revealed] .split-piece {
     transform-origin: 0 100%;
-    transition: transform 1000ms var(--ease-out-soft) var(--d, 0ms);
+    transition: transform 600ms var(--ease-out-soft) var(--d, 0ms);
   }
 
   [data-reveal="fade"]:not([data-revealed]) {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
   [data-reveal="fade"][data-revealed] {
     transition:
-      opacity 800ms ease var(--d, 0ms),
-      transform 1000ms var(--ease-out-soft) var(--d, 0ms);
+      opacity 400ms var(--ease-out-soft) var(--d, 0ms),
+      transform 600ms var(--ease-out-soft) var(--d, 0ms);
   }
 
   html:not([data-motion-ready]) [data-reveal="fade"],

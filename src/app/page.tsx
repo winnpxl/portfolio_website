@@ -117,18 +117,18 @@ export default function HomePage() {
 
         <Reveal
           as="p"
-          delay={450}
+          delay={230}
           className="text-pretty-wrap m-0 mt-6 max-w-[62ch] text-[clamp(17px,1.5vw,21px)] leading-[1.55] tracking-[-0.012em] text-muted"
         >
           {hero.lead}
         </Reveal>
 
-        <Reveal as="p" delay={550} className="m-0 mt-6 max-w-[62ch] text-[clamp(16px,1.4vw,19px)] leading-[1.55] tracking-[-0.01em]">
+        <Reveal as="p" delay={290} className="m-0 mt-6 max-w-[62ch] text-[clamp(16px,1.4vw,19px)] leading-[1.55] tracking-[-0.01em]">
           <span className="text-ink">Selected projects: </span>
           <span className="text-muted">{projectNames.join(", ")}.</span>
         </Reveal>
 
-        <Reveal delay={650} className="mt-8 flex flex-wrap items-center gap-3">
+        <Reveal delay={350} className="mt-8 flex flex-wrap items-center gap-3">
           <ButtonLink href="#contact">
             Get in touch
             <LiveDot />
@@ -163,7 +163,7 @@ export default function HomePage() {
         {/* One uniform grid: thumbnail, then name and a single sentence. */}
         <div className="grid gap-x-6 gap-y-12 [grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))]">
           {work.map((project, i) => (
-            <Reveal key={project.slug} delay={(i % 3) * 90}>
+            <Reveal key={project.slug} delay={(i % 3) * 60}>
               <ProjectCard
                 slug={project.slug}
                 title={project.cardTitle ?? project.title}
