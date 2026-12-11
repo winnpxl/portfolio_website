@@ -305,6 +305,11 @@ export const contact = {
       href: "mailto:samwinner08@gmail.com",
     },
     { label: "Phone", value: "+234 814 795 6593", href: "tel:+2348147956593" },
+    {
+      label: "WhatsApp",
+      value: "+234 814 795 6593",
+      href: `https://wa.me/2348147956593?text=${encodeURIComponent("Hello there, thank you for reaching out, how may I help you?")}`,
+    },
     { label: "GitHub", value: "winnpxl", href: "https://github.com/winnpxl" },
     {
       label: "LinkedIn",

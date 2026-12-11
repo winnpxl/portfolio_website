@@ -9,8 +9,6 @@ import { useEffect } from "react";
  */
 export function RevealObserver() {
   useEffect(() => {
-    // Tells the CSS the observer is running, which switches off its fallback.
-    document.documentElement.setAttribute("data-motion-ready", "");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const io = new IntersectionObserver(
@@ -21,7 +19,7 @@ export function RevealObserver() {
           io.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
 
     const scan = () => {
@@ -32,6 +30,7 @@ export function RevealObserver() {
           io.observe(el);
         });
     };
+    document.documentElement.setAttribute("data-motion-ready", "");
     scan();
 
     // New pages mount new elements; watch for them without rescanning on every frame.
@@ -49,6 +48,12 @@ export function RevealObserver() {
       io.disconnect();
       mo.disconnect();
       cancelAnimationFrame(queued);
+      // React Strict Mode restarts effects in development. Let the next
+      // observer pick up targets that the disconnected observer never revealed.
+      document.querySelectorAll("[data-watched]").forEach((el) => {
+        el.removeAttribute("data-watched");
+      });
+      document.documentElement.removeAttribute("data-motion-ready");
     };
   }, []);
 
