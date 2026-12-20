@@ -525,6 +525,111 @@ body:has(.theme-space) {
   opacity: 0.5;
 }
 
+/* Dino has a focused horizontal board. Its information and controls stay
+   above the playfield at every breakpoint, which keeps the game immediate
+   on a phone and easy to scan on a wide screen. */
+.game-dino {
+  display: grid;
+  gap: 16px;
+}
+
+.dino-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 2px;
+}
+
+.dino-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dino-top .game-stats {
+  min-height: 148px;
+}
+
+.dino-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(130px, 0.7fr);
+  gap: 16px;
+}
+
+.dino-info > section {
+  min-height: 148px;
+}
+
+.dino-info > section:last-child {
+  justify-content: center;
+}
+
+.dino-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 14px;
+}
+
+.dino-keyboard {
+  width: 100%;
+}
+
+.dino-keyboard .game-keys {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+
+.dino-keyboard .game-keys h2 {
+  margin: 0;
+}
+
+.dino-keyboard .game-key-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.dino-touch {
+  display: none;
+  width: 100%;
+}
+
+.dino-touch .game-pad {
+  margin-inline: auto;
+}
+
+.dino-board {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+}
+
+.dino-board .game-stage {
+  width: 100%;
+  padding: clamp(6px, 1vw, 10px);
+}
+
+.dino-board .game-stage canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.5;
+  border-radius: 10px;
+}
+
+.dino-leaderboard {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+}
+
 .game-card-edge {
   border-color: var(--edge);
   box-shadow: 0 4px 0 var(--edge);
@@ -621,4 +726,41 @@ body:has(.theme-space) {
 @media (pointer: coarse) {
   .game-grid .game-pad-area { display: grid; }
   .game-grid .game-keys { display: none; }
+
+  .game-dino .dino-keyboard { display: none; }
+  .game-dino .dino-touch { display: block; }
+}
+
+@media (max-width: 767px) {
+  .game-dino {
+    gap: 12px;
+  }
+
+  .dino-top {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dino-top .game-stats,
+  .dino-info > section {
+    min-height: 0;
+  }
+
+  .dino-info {
+    grid-template-columns: minmax(0, 1.25fr) minmax(110px, 0.75fr);
+    gap: 12px;
+  }
+
+  .dino-controls {
+    padding-top: 12px;
+  }
+
+  .dino-board .game-stage {
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--edge);
+  }
+
+  .dino-board .game-stage canvas {
+    min-height: 0;
+  }
 }

@@ -2,7 +2,7 @@
  * What a score is, shared by the browser's own board
  * (components/games/leaderboard.ts) and the shared one (api/scores).
  */
-export type GameId = "tetris" | "space-invaders";
+export type GameId = "tetris" | "space-invaders" | "dino";
 
 export type ScoreEntry = {
   id: string;

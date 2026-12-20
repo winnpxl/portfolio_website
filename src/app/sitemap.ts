@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/games",
     "/games/tetrix",
     "/games/space-invaders",
+    "/games/dino",
     ...work.flatMap((project) => (project.href ? [project.href] : [])),
   ];
 

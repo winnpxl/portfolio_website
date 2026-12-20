@@ -6,7 +6,7 @@ import { Nav } from "@/components/Nav";
 import { gamesNav, socials } from "@/components/navItems";
 import { PageShell, Section } from "@/components/Page";
 import { SiteFooter } from "@/components/SiteFooter";
-import { InvadersCover, TetrisCover } from "@/components/games/Covers";
+import { DinoCover, InvadersCover, TetrisCover } from "@/components/games/Covers";
 import { BestScore } from "@/components/games/GameUI";
 import type { GameId } from "@/components/games/leaderboard";
 import { SplitText } from "@/components/motion";
@@ -14,7 +14,7 @@ import { Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Games — Samuel Winner",
-  description: "Tetrix and Space Invaders, rebuilt for this site. Play with a keyboard or on your phone.",
+  description: "Tetrix, Space Invaders and Chrome Dino, rebuilt for this site. Play with a keyboard or on your phone.",
 };
 
 const GAMES: { id: GameId; href: string; title: string; blurb: string; keys: string; cover: ReactNode }[] = [
@@ -34,6 +34,14 @@ const GAMES: { id: GameId; href: string; title: string; blurb: string; keys: str
     keys: "Keyboard or touch",
     cover: <InvadersCover />,
   },
+  {
+    id: "dino",
+    href: "/games/dino",
+    title: "Chrome Dino",
+    blurb: "Jump the cacti, duck under birds, and see how far you can run before the desert catches up.",
+    keys: "Keyboard or touch",
+    cover: <DinoCover />,
+  },
 ];
 
 export default function GamesPage() {
@@ -50,7 +58,7 @@ export default function GamesPage() {
           className="text-pretty-wrap m-0 mt-5 block max-w-[18ch] text-[clamp(34px,5vw,58px)] font-normal leading-[1.08] tracking-[-0.025em]"
         />
         <p className="text-pretty-wrap m-0 mt-5 max-w-[54ch] text-[clamp(16px,1.5vw,19px)] leading-[1.6] text-muted">
-          Two arcade classics I rebuilt from scratch for this site. Play with a keyboard or right on your phone, set a
+          Three arcade classics I rebuilt from scratch for this site. Play with a keyboard or right on your phone, set a
           high score, and try to hold the top spot. Scores stay in your browser.
         </p>
       </Section>
