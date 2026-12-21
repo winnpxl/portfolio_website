@@ -189,31 +189,3 @@ export function InvadersCover() {
     </svg>
   );
 }
-
-/** Chrome Dino: a quiet pixel runner with a dino, cacti and a long horizon. */
-export function DinoCover() {
-  return (
-    <svg viewBox="0 0 400 300" className="block h-auto w-full" role="img" aria-label="Pixel dinosaur running past cacti">
-      <rect width="400" height="300" fill="#ffffff" />
-      <g fill="#e3e3df">
-        <rect x="66" y="74" width="46" height="4" />
-        <rect x="88" y="68" width="24" height="4" />
-        <rect x="280" y="108" width="54" height="4" />
-        <rect x="306" y="102" width="28" height="4" />
-      </g>
-      <g fill={BLOCKS.green.fill} stroke={ARCADE.ink} strokeWidth="4" strokeLinejoin="round">
-        <path d="M293 234h8v-55h-8v-16h8v-10h8v10h8v16h-8v55h8v-28h8v-10h8v10h8v28h8v8h-56z" />
-        <path d="M341 242h7v-42h-7v-12h7v-11h8v11h7v12h-7v42h7v-21h7v-10h8v10h7v21h6v8h-50z" />
-      </g>
-      <g fill={ARCADE.ink}>
-        <path d="M92 220h9v-52h10v-18h22v8h10v12h12v31h-10v8h-17v25h10v11h-18v-8h-8v8H92z" />
-        <rect x="124" y="148" width="20" height="12" fill="#fff" />
-        <rect x="130" y="150" width="5" height="5" />
-        <path d="M92 220h10v11h-10zm30 10h12v20h-12zm-24 0h10v20H98z" />
-      </g>
-      <path d="M22 252h54m12 0h114m14 0h66m14 0h40" stroke={ARCADE.ink} strokeWidth="5" strokeLinecap="round" />
-      <path d="M20 270h360" stroke="#e3e3df" strokeWidth="2" />
-      <text x="24" y="36" fill="#6f6f6a" fontSize="12" fontFamily="monospace" fontWeight="700">RUN 00042</text>
-    </svg>
-  );
-}

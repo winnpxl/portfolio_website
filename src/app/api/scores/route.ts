@@ -28,13 +28,12 @@ const POSTS_PER_MINUTE = 12;
 const MAX_SCORE: Record<GameId, number> = {
   tetris: 2_000_000,
   "space-invaders": 500_000,
-  dino: 500_000,
 };
 
 const key = (game: GameId) => `scores:${game}`;
 
 function isGame(value: unknown): value is GameId {
-  return value === "tetris" || value === "space-invaders" || value === "dino";
+  return value === "tetris" || value === "space-invaders";
 }
 
 /** Sorted-set members are the entry as JSON; the sort score is the points. */
